@@ -11,6 +11,7 @@
 // @run-at       document-idle
 // ==/UserScript==
 // QX BUTTON v1.0 — floating prediction button for the Quotex trade page.
+// QX BUTTON v1.1 — floating prediction button for the Quotex trade page.
 // Works in Chrome (bookmarklet) and any browser. Self-contained:
 // no external code, no data leaves the page. It opens a READ-ONLY
 // demo websocket with your own session, loads candle history,
@@ -18,6 +19,8 @@
 // It never places trades and never sends your token anywhere.
 (function () {
   "use strict";
+  try { main(); } catch (e) { alert("QX error: " + e.message); }
+  function main() {
   if (window.__qxBtn) { window.__qxBtn.toggle(); return; }
 
   var PAIRS = ["EURUSD_otc","GBPUSD_otc","USDJPY_otc","AUDUSD_otc","USDCAD_otc",
@@ -271,4 +274,5 @@
       } else if (ws.readyState > 1) clearInterval(authTimer);
     }, 300);
   };
+  }
 })();
